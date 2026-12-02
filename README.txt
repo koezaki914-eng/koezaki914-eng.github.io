@@ -1,32 +1,22 @@
-Miniport by HTML5 UP
-html5up.net | @ajlkn
-Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+# Engineering Portfolio
 
+This repository contains the source files for my personal engineering portfolio.
 
-A super simple responsive portfolio template. It's only a single page because hey, sometimes
-you don't need a half dozen pages to make your point.
+I am a Computer Engineering student at the Georgia Institute of Technology, interested in software development, computer architecture, and the interaction between software and hardware.
 
-Demo images* courtesy of Unsplash, a radtastic collection of CC0 (public domain) images
-you can use for pretty much whatever.
+The website features my academic background, technical projects, work experience, and career goals.
 
-(* = Not included)
+**Website:** [koezaki914-eng.github.io](https://koezaki914-eng.github.io)
 
-Feedback, bug reports, and comments are not only welcome, but strongly encouraged :)
+## Technologies
 
-AJ
-aj@lkn.io | @ajlkn
+- HTML and CSS
+- JavaScript
+- GitHub Pages
 
-PS: Not sure how to get that contact form working? Give formspree.io a try (it's awesome).
+## Credits
 
+This website is based on the **Miniport** template by [HTML5 UP](https://html5up.net), used under the [CCA 3.0 License](https://html5up.net/license).　The website design is based on the Miniport template by HTML5 UP, licensed under CC BY 3.0. This license attribution applies to the original template; other project materials may have separate rights.
 
-Credits:
+Icons are provided by Font Awesome.
 
-	Demo Images:
-		Unsplash (unsplash.com)
-
-	Icons:
-		Font Awesome (fontawesome.io)
-
-	Other:
-		jQuery (jquery.com)
-		Responsive Tools (github.com/ajlkn/responsive-tools)
