@@ -2442,4 +2442,96 @@ input, select, textarea {
 						margin-top: 0;
 					}
 
+
+		
+
+		/* Methodology Section */
+
+
+		.methodology-content {
+    
+			max-width: 900px;
+			margin: 0 auto;
+			text-align: left;
+		}
+
+
+		/* Subsection headings */
+		.methodology-content h3 {
+			font-size: 1.6rem;
+			font-weight: 700;
+			margin-top: 2.5rem;
+			margin-bottom: 1rem;
+			line-height: 1.4;
+			text-align: left;
+		}
+
+		/* Main paragraphs */
+		.methodology-content p {
+			font-size: 1.05rem;
+			line-height: 1.8;
+			margin-bottom: 1.4rem;
+			text-align: left;
+		}
+
+
+		/* Access pattern list */
+
+		.methodology-content ul {
+			font-size: 1.05rem;
+			line-height: 1.8;
+			margin: 0 0 1.5rem 1.5rem;
+			padding-left: 1rem;
+		}
+
+
+		.methodology-content li {
+			margin-bottom: 0.6rem;
+			padding-left: 0.3rem;
+		}
+
+
+		/* Images */
+
+		.methodology-content .methodology-figure {
+			margin: 2rem auto 2.5rem;
+			text-align: center;
+		}
+
+
+		.methodology-content .methodology-figure img {
+			display: block;
+			width: 100%;
+			max-width: 850px;
+			height: auto;
+			margin: 0 auto;
+			border-radius: 8px;
+		}
+
+
+		/* Figure captions */
+
+		.methodology-content figcaption {
+			font-size: 0.9rem;
+			color: #777;
+			line-height: 1.5;
+			margin-top: 0.75rem;
+			text-align: center;
+		}
+
+		/* Mobile adjustments */
+
+		@media screen and (max-width: 736px) {
+			.methodology-content {
+				padding: 0 0.5rem;
+			}
+			.methodology-content h3 {
+				font-size: 1.3rem;
+			}
+			.methodology-content p,
+			.methodology-content ul {
+				font-size: 1rem;
+			}
+		}
+
 	}
