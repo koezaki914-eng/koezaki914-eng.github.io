@@ -2656,4 +2656,9 @@ input, select, textarea {
 }
 </style>
 
-
+.methodology-content .methodology-source {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ddd;
+    font-size: 0.95rem;
+}
