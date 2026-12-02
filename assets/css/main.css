@@ -2577,7 +2577,6 @@ input, select, textarea {
 }
 
 
-<style>
 /* Results and Analysis */
 
 .results-content {
@@ -2604,16 +2603,26 @@ input, select, textarea {
     text-align: left;
 }
 
-/* Figures */
+/* Results and Analysis figures */
 
 .results-content .results-figure {
+    display: block;
     width: 100%;
-    max-width: 780px;
+    max-width: 620px;
     margin: 2rem auto 2.5rem;
-    text-align: center;
+    padding: 0;
     box-sizing: border-box;
+    text-align: center;
 }
 
+/* Clickable image link */
+.results-content .results-figure a {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Responsive images */
 .results-content .results-figure img {
     display: block;
     width: 100%;
@@ -2623,7 +2632,8 @@ input, select, textarea {
     border-radius: 6px;
 }
 
-.results-content figcaption {
+/* Figure captions */
+.results-content .results-figure figcaption {
     font-size: 0.9rem;
     color: #777;
     line-height: 1.5;
@@ -2654,7 +2664,6 @@ input, select, textarea {
         max-width: 100%;
     }
 }
-</style>
 
 .methodology-content .methodology-source {
     margin-top: 2rem;
