@@ -388,8 +388,52 @@
 
                             <h2>Reflection</h2>
                             <p>
-                                Discuss challenges, lessons learned,
-                                and possible future improvements. (Work in progress. Stay tuned!)
+                                Through this project, I was able to experimentally demonstrate
+                                how memory access patterns and array sizes are associated with
+                                differences in CPU performance. The results showed that sequential
+                                access generally maintained better performance as data sizes
+                                increased, while strided and random access experienced more
+                                substantial slowdowns. Although the experiment could not isolate
+                                the exact behavior of individual cache levels, it helped me
+                                connect concepts from computer architecture to measurable results.
+                            </p>
+
+
+                            <p>
+                                One of the main challenges was dealing with unexpected variations
+                                in execution time, even under seemingly similar conditions.
+                                These inconsistencies taught me that benchmarking requires more
+                                than simply running a program and recording its execution time.
+                                Background processes, CPU scheduling, and other hardware-related
+                                factors can affect measurements, making repeated trials and
+                                careful statistical analysis essential. I also learned the
+                                importance of recognizing experimental limitations and
+                                distinguishing reasonable explanations from conclusions directly
+                                supported by the data.
+                            </p>
+
+
+                            <p>
+                                Throughout the project, I gained a basic understanding of C
+                                programming concepts, including memory allocation, array access,
+                                and execution-time measurement. I also developed practical skills
+                                in setting up benchmarks, collecting experimental data, and
+                                interpreting results using statistical measures such as the median
+                                and interquartile range. These experiences helped me better
+                                understand how software behavior relates to the underlying hardware.
+                            </p>
+
+
+                            <p>
+                                If I were to extend this project, I would focus on improving
+                                experimental control by accounting for CPU scheduling and
+                                frequency variations, as well as examining cache misses through
+                                hardware performance counters. I would also consider separating
+                                the overhead of random indexing from the cost of memory access
+                                itself. Overall, this project strengthened my interest in computer
+                                architecture and the relationship between software and hardware,
+                                while providing a foundation for further exploration in computer
+                                engineering.
                             </p>
 
                         </section>
