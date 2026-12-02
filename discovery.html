@@ -210,10 +210,169 @@
                             </div>
 
                             <h2>Results and Analysis</h2>
-                            <p>
-                                Present findings, data,
-                                visualizations, and their meaning. (Work in progress. Stay tuned!)
-                            </p>
+                                <div class="results-content">
+                                    <h3>Overall Performance Trends</h3>
+                                    <p>
+                                        Figure 3 presents the median execution time per array
+                                        read across all 21 trials for each condition, with   
+                                        error bars representing the interquartile range (IQR).
+                                    </p>
+
+   
+                                    <!-- Figure 3: Overall Performance -->
+                                    <figure class="results-figure">
+                                        <a href="images/cache_performance_21_trials.png"
+                                            target="_blank" rel="noopener">
+                                            <img
+                                                src="images/cache_performance_21_trials.png"
+                                                alt="Median execution time and IQR for sequential, strided, and random memory access across different array sizes"
+                                                loading="lazy"
+                                                >
+                                        </a>
+ 
+  
+                                        <figcaption>
+                                            Figure 3. Median execution time per array read
+                                            across 21 trials per condition. Error bars show
+                                            Both axes use logarithmic scales.
+                                        </figcaption>
+                                    </figure>
+
+   
+                                    <p>
+                                        The results show that differences between memory access
+                                        patterns became more pronounced as array size increased.
+                                        For smaller arrays (4–256 KiB), all three patterns
+                                        exhibited relatively similar execution times. However,
+                                        for larger arrays, sequential access consistently
+                                        outperformed strided and random access.
+                                    </p>
+
+    
+                                    <p>
+                                        At 64 MiB, the median execution times were
+                                        <strong>1.107 ns/access for sequential,
+                                            7.203 ns/access for strided, and
+                                            19.656 ns/access for random access</strong>.
+                                        Random access therefore required approximately
+                                        <strong>17.8 times as much execution time</strong>
+                                        as sequential access.            
+                                    </p>
+  
+                                    <h3>Interpretation of Cache Behavior</h3>
+
+                                    <p>
+                                        These results are consistent with the benefits of spatial
+                                        locality and hardware prefetching. Sequential access
+                                        processes contiguous memory locations, allowing the CPU
+                                        to use cache lines efficiently. In contrast, strided
+                                        access moves between cache lines at regular intervals,
+                                        while random access makes the next data location
+                                        difficult to predict.
+                                    </p>
+
+  
+                                    <p>
+                                        Random access showed a particularly sharp increase
+                                        between 8 MiB and 16 MiB, from 5.513 to
+                                        12.549 ns/access. One possible explanation is reduced
+                                        cache efficiency as the working set grows. Since random
+                                        access also uses a separate index array, the combined
+                                        data size increases from approximately 16 MiB to
+                                        32 MiB across these conditions, exceeding the
+                                        processor's 18 MB L3 cache capacity. However,
+                                        this does not establish a direct causal relationship,
+                                        as other factors may also contribute.
+                                    </p>
+
+
+    
+                                    <h3>Unexpected Results and Measurement Variability</h3>
+
+  
+                                    <p>
+                                        Not all results followed a smooth trend. For example,
+                                        the third benchmark run showed unusually high execution
+                                        times for 4 KiB arrays across multiple trials and
+                                        access patterns, as illustrated in Figure 4.
+                                    </p>
+
+   
+                                    <!-- Figure 4: Trial-Level Variation -->
+  
+                                    <figure class="results-figure">
+   
+                                        <a href="images/cache_4kib_trial_variation.png"
+       
+                                            target="_blank" rel="noopener">
+        
+                                            <img
+                                                src="images/cache_4kib_trial_variation.png"
+                                                alt="Trial-level variation of 4 KiB sequential memory access across three benchmark runs"
+                                                loading="lazy"
+                                                >
+                                        </a>
+     
+                                        <figcaption>
+                                            Figure 4. Variation in 4 KiB sequential access     
+                                            measurements across three benchmark runs,
+                                            with seven trials per run.                    
+                                        </figcaption>
+                                    </figure>
+
+    
+                                    <p>
+                                        This suggests that temporary changes in system
+                                        conditions, such as Windows background activity,
+                                        processor scheduling between performance and
+                                        efficiency cores, or CPU frequency fluctuations,
+                                        may have influenced the measurements. However,
+                                        the exact cause could not be determined.
+                                    </p>
+
+   
+                                    <p>
+                                        Some larger arrays also produced lower execution times
+                                        than smaller ones. These irregularities highlight the
+                                        complexity of performance measurements on modern
+                                        processors and the importance of considering
+                                        measurement variability rather than assuming that
+                                        execution time always increases with array size.
+                                    </p>
+
+
+   
+                                    <h3>Limitations</h3>
+
+    
+                                    <p>
+                                        The benchmark measured average execution time per
+                                        array read, not isolated cache access latency.
+                                        Additionally, random access required an extra index
+                                        array, and processor affinity and clock frequency
+                                        were not controlled. Therefore, the results demonstrate
+                                        overall performance differences associated with memory
+                                        access patterns and array sizes, rather than precisely
+                                        identifying individual cache-level latencies.
+                                    </p>
+
+    
+                                    <!-- Data files -->
+                                    <p class="results-data-links">
+                                        <strong>Experimental Data:</strong>
+                                        <a href="data/cpu_cache_all_raw_results.csv">
+                                            Raw Data (CSV)
+                                        </a>
+                                        |
+                                        <a href="data/cpu_cache_summary_statistics.csv">
+                                            Summary Statistics (CSV)
+                                        </a>
+                                        |
+                                        <a href="data/cpu_cache_benchmark_dataset.xlsx">
+                                            Excel Workbook
+                                        </a>
+                                    </p>
+                                </div>
 
                             <h2>Reflection</h2>
                             <p>
