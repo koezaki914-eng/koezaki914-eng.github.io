@@ -77,10 +77,137 @@
                             </p>
 
                             <h2>Methodology</h2>
-                            <p>
-                                The methods, tools, and
-                                procedures used in the project. (Work in progress. Stay tuned!)
-                            </p>
+                            <div class="methodology-content">
+
+                                <h3>Development and Experimental Design</h3>
+
+                                <p>
+                                    I began by examining the specifications of my laptop's CPU
+                                    and its L1, L2, and L3 cache hierarchy using Windows Task Manager.
+                                    I then installed GCC through MSYS2 to establish a C programming
+                                    environment. My initial program allocated and initialized an
+                                    integer array, accessed its elements sequentially, and released
+                                    the allocated memory. I subsequently incorporated the Windows
+                                    <code>QueryPerformanceCounter</code> API to measure execution
+                                    time using a high-resolution timer.
+                                </p>
+
+                                <p>
+                                    The program was gradually expanded to compare three memory
+                                    access patterns:
+                                </p>
+
+                                <ul class="methodology-patterns">
+                                    <li>
+                                        <strong>Sequential Access:</strong>
+                                        Reading array elements in consecutive order.
+                                    </li>
+
+                                    <li>
+                                        <strong>Strided Access:</strong>
+                                        Accessing elements at intervals of 16 integers
+                                        (64 bytes), repeating the process with different
+                                        starting offsets to cover every element.
+                                    </li>
+
+                                    <li>
+                                        <strong>Random Access:</strong>
+                                        Reading elements in a pseudorandom order using
+                                        a separately shuffled index array.
+                                    </li>
+                                </ul>
+
+                                <p>
+                                    These three patterns were selected to investigate how
+                                    different degrees of spatial locality and access predictability
+                                    affect execution performance. Sequential access benefits from
+                                    contiguous memory locations, while strided access introduces
+                                    regular gaps and random access produces an irregular access
+                                    sequence. For strided access, I chose a stride of 16 integers
+                                    (64 bytes) because it corresponds to the typical size of a
+                                    CPU cache line. This allowed me to examine how accessing
+                                    different cache lines, rather than consecutive elements,
+                                    influences performance.
+                                </p>
+
+                                <!-- Memory access patterns illustration -->
+                                <figure class="methodology-figure">
+                                    <img
+                                        src="images/memory_access_patterns.png"
+                                        alt="Illustration comparing sequential, strided, and random memory access patterns"
+                                        loading="lazy"
+                                    >
+                                     <figcaption>
+                                        Figure 1. Conceptual illustration of the three
+                                        memory access patterns.
+                                    </figcaption>
+                                </figure>
+
+
+                                <h3>Benchmarking Procedure</h3>
+
+                                <p>
+                                    The final benchmark tested 11 array sizes ranging from
+                                    4 KiB to 64 MiB. To maintain a consistent workload,
+                                    each trial performed 16,777,216 array reads, adjusting
+                                    the number of repetitions according to the array size.
+                                </p>
+
+                                <p>
+                                    For each combination of array size and access pattern,
+                                    I collected seven measurements per run and repeated
+                                    the benchmark in three separate runs. This produced
+                                    21 measurements per condition, or 693 measurements in total.
+                                    The program included preliminary warm-up accesses,
+                                    rotated the order of access patterns between trials,
+                                    and verified the calculated checksums to confirm that
+                                    the expected computations were performed.
+                                </p>
+
+                                <!-- Experimental setup table -->
+                                <figure class="methodology-figure">
+                                    <img
+                                        src="images/experimental_setup.png"
+                                        alt="Experimental setup showing CPU, environment, array sizes, access patterns, and measurement conditions"
+                                        loading="lazy"
+                                    >
+                                    <figcaption>
+                                        Figure 2. Hardware, software, and measurement
+                                        configurations used in the benchmark.
+                                    </figcaption>
+                                </figure>
+
+
+                                <h3>Data Collection and Processing</h3>
+
+                                <p>
+                                    The program recorded execution times in CSV files.
+                                    I normalized the measurements by the number of array
+                                    reads to obtain the average execution time per access,
+                                    expressed in nanoseconds (ns/access).
+                                </p>
+
+                                <p>
+                                    To analyze the results, I combined the three datasets
+                                    and calculated the median and interquartile range (IQR)
+                                    across all 21 measurements for each condition.
+                                    These statistics were used to visualize performance
+                                    trends and characterize measurement variability.
+                                 </p>
+
+                                <p>
+                                    <strong>AI-Assisted Development and Analysis:</strong>
+                                    I used ChatGPT to help generate and refine the C programs
+                                    based on my experimental goals and requirements, as well
+                                    as to organize the collected data and calculate summary
+                                    statistics. I executed the benchmarks on my own computer
+                                    and examined and interpreted the results with AI assistance.
+                                    This collaboration supported the implementation and analysis
+                                    while allowing me to focus on understanding the experimental
+                                    procedures and the underlying hardware behavior.
+                                </p>
+
+                            </div>
 
                             <h2>Results and Analysis</h2>
                             <p>
