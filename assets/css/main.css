@@ -2499,13 +2499,26 @@ input, select, textarea {
 		}
 
 
+		/* Methodology images */
+
+		.methodology-content .methodology-figure {
+			display: block;
+			width: 100%;
+			max-width: 100%;
+			margin: 2rem auto;
+			text-align: center;
+			box-sizing: border-box;
+		}
+
+
 		.methodology-content .methodology-figure img {
 			display: block;
 			width: 100%;
-			max-width: 850px;
+			max-width: 560px;
 			height: auto;
 			margin: 0 auto;
 			border-radius: 8px;
+			box-sizing: border-box;
 		}
 
 
